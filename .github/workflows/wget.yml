@@ -30,6 +30,14 @@ jobs:
         with:
           fetch-tags: true
 
+      - name: Cache downloaded source tarballs
+        uses: actions/cache@v6
+        with:
+          path: build-wget-dl
+          key: source-tarballs-${{ hashFiles('build.sh') }}
+          restore-keys: |
+            source-tarballs-
+
       - name: Install prerequisites
         run: |
           sudo apt-get update
@@ -77,6 +85,14 @@ jobs:
         with:
           fetch-tags: true
 
+      - name: Cache downloaded source tarballs
+        uses: actions/cache@v6
+        with:
+          path: build-wget-dl
+          key: source-tarballs-${{ hashFiles('build.sh') }}
+          restore-keys: |
+            source-tarballs-
+
       - name: Install prerequisites
         run: |
           sudo apt-get update
@@ -115,6 +131,20 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-tags: true
+
+      - name: Cache downloaded source tarballs
+        uses: actions/cache@v6
+        with:
+          path: build-wget-dl
+          key: source-tarballs-${{ hashFiles('build.sh') }}
+          restore-keys: |
+            source-tarballs-
+
+      - name: Cache llvm-mingw toolchain
+        uses: actions/cache@v6
+        with:
+          path: llvm_mingw
+          key: llvm-mingw-${{ hashFiles('build.sh') }}
 
       - name: Install prerequisites
         run: |
