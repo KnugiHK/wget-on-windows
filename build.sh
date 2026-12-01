@@ -530,6 +530,7 @@ if [ ! -f "$INSTALL_PATH"/lib/libgpg-error.a ]; then
   fetch_src "$GPG_ERROR_URL"
   tar -xf "$DOWNLOAD_DIR/libgpg-error-${GPG_ERROR_VER}.tar.gz"
   cd libgpg-error-libgpg-error-${GPG_ERROR_VER}
+  ./autogen.sh
   ./configure \
   --host=$WGET_MINGW_HOST \
   --disable-shared \
