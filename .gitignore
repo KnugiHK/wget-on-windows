@@ -54,4 +54,6 @@ dkms.conf
 # Artifacts
 build-wget-x64
 build-wget-x86
+build-wget-arm64
 build-wget-dl
+llvm_mingw
