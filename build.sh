@@ -52,7 +52,7 @@ PCRE2_VER="10.49"
 PCRE2_URL="https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${PCRE2_VER}/pcre2-${PCRE2_VER}.tar.gz"
 
 GPG_ERROR_VER="1.62"
-GPG_ERROR_URL="https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-${GPG_ERROR_VER}.tar.bz2"
+GPG_ERROR_URL="https://github.com/gpg/libgpg-error/archive/refs/tags/libgpg-error-${GPG_ERROR_VER}.tar.gz"
 
 GETTEXT_VER="1.0"
 GETTEXT_URL="https://mirrors.edge.kernel.org/gnu/gettext/gettext-${GETTEXT_VER}.tar.gz"
@@ -528,7 +528,7 @@ fi
 # -----------------------------------------------------------------------------
 if [ ! -f "$INSTALL_PATH"/lib/libgpg-error.a ]; then
   fetch_src "$GPG_ERROR_URL"
-  tar -xf "$DOWNLOAD_DIR/libgpg-error-${GPG_ERROR_VER}.tar.bz2"
+  tar -xf "$DOWNLOAD_DIR/libgpg-error-${GPG_ERROR_VER}.tar.gz"
   cd libgpg-error-${GPG_ERROR_VER}
   ./configure \
   --host=$WGET_MINGW_HOST \
