@@ -46,7 +46,7 @@ jobs:
       - name: Build wget x64
         run: |
           x86_64-w64-mingw32-gcc --version
-          ./build.sh x64
+          ./build.sh x64 --no-taskbar-progress
           cp LICENSE build-wget-x64/install/
           cd build-wget-x64/install
           zip -r ../../datafiles.zip etc share/locale LICENSE
@@ -73,6 +73,41 @@ jobs:
         with:
           name: datafiles
           path: datafiles.zip
+
+  # --- x64 Build Job with taskbar progress ---
+  build-x64-taskbar-progress:
+    name: Build x64 with taskbar progress
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-tags: true
+
+      - name: Install prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mingw-w64 mingw-w64-tools gcc make m4 pkg-config automake gettext
+
+      - name: Build wget x64 with taskbar progress
+        run: |
+          x86_64-w64-mingw32-gcc --version
+          ./build.sh x64
+
+      - name: Attest x64 Binaries with taskbar progress
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            build-wget-x64/install/wget-gnutls/wget-gnutls-x64.exe
+            build-wget-x64/install/wget-openssl/wget-openssl-x64.exe
+
+      - name: Archive x64 binaries with taskbar progress
+        uses: actions/upload-artifact@v7
+        with:
+          name: wget-x64-taskbar-progress-binaries
+          path: |
+            build-wget-x64/install/wget-gnutls/wget-gnutls-x64.exe
+            build-wget-x64/install/wget-openssl/wget-openssl-x64.exe
 
   # --- x86 Build Job ---
   build-x86:
@@ -102,7 +137,7 @@ jobs:
         id: get_version
         run: |
           i686-w64-mingw32-gcc --version
-          ./build.sh x86
+          ./build.sh x86 --no-taskbar-progress
           VERSION=$(grep -Po '(?<=wget-)\d+\.\d{2}\.\d+' build.sh | uniq)
           echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
           echo "Extracted: $VERSION"
@@ -153,7 +188,7 @@ jobs:
 
       - name: Build wget arm64
         run: |
-          ./build.sh arm64
+          ./build.sh arm64 --no-taskbar-progress
 
       - name: Attest arm64 Binaries
         if: startsWith(github.ref, 'refs/tags/v')
@@ -173,7 +208,7 @@ jobs:
 
   test-windows-x86:
     name: Test Binaries on Windows (x86-x64)
-    needs: [build-x64, build-x86]
+    needs: [build-x64, build-x64-taskbar-progress, build-x86]
     runs-on: windows-latest
     env:
       WGET_VERSION: ${{ needs.build-x86.outputs.WGET_VERSION }}
@@ -226,7 +261,7 @@ jobs:
   # --- Release Job ---
   release:
     name: Create Release
-    needs: [build-x64, build-x86, build-arm64, test-windows-x86, test-windows-arm64]
+    needs: [build-x64, build-x64-taskbar-progress, build-x86, build-arm64, test-windows-x86, test-windows-arm64]
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v')
     permissions:
