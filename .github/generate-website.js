@@ -1,7 +1,6 @@
 const fs = require('fs-extra');
 const { marked } = require('marked');
 const markedAlert = require('marked-alert');
-const path = require('path');
 
 async function generateSite() {
     fs.ensureDirSync('docs');
