@@ -101,7 +101,7 @@ if [ "$NO_VERSION_SUFFIX" -eq 1 ]; then
 elif [ -n "$COMMIT_TAG" ]; then
   BUILD_VERSION="$COMMIT_TAG"
 elif [ -n "$COMMIT_HASH" ]; then
-  BUILD_VERSION="${WGET_VER} (${COMMIT_HASH})"
+  BUILD_VERSION="${WGET_VER}+win (${COMMIT_HASH})"
 else
   BUILD_VERSION="$WGET_VER"
 fi
